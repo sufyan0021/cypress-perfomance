@@ -1,0 +1,48 @@
+name: AG Grid Cypress CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  e2e-electron:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Print Cypress & Electron info
+        run: npx cypress info
+
+      - name: Start Vite and run Cypress spec
+        run: |
+          npx vite --port 5173 --strictPort &
+          SERVER_PID=$!
+          npx wait-on http://localhost:5173/grid.html
+          npx cypress run --spec cypress/e2e/ag-grid-perf.cy.js
+          TEST_EXIT=$?
+          kill $SERVER_PID || true
+          exit $TEST_EXIT
+
+      - name: Upload Cypress screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+      - name: Upload test timing metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-timing-metrics
+          path: cypress/results/run-metrics.jsonl

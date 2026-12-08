@@ -11,6 +11,7 @@
     "build": "npm run lint",
     "start": "node ./scripts/start.js",
     "dev": "npm start",
+    "dev:vite": "vite",
     "test": "npm start & cypress run",
     "pretest": "npm run lint",
     "print-env": "print-env",
@@ -59,7 +60,11 @@
   },
   "homepage": "https://github.com/cypress-io/cypress-example-kitchensink#readme",
   "dependencies": {
+    "ag-grid-community": "36.3.0",
+    "ag-grid-react": "36.3.0",
     "npm-run-all2": "9.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "serve": "14.2.8",
     "serve-handler": "6.1.7"
   },
@@ -69,19 +74,24 @@
     "@eslint/json": "2.1.1",
     "@html-eslint/eslint-plugin": "0.69.0",
     "@stylistic/eslint-plugin": "6.0.1",
-    "cypress": "16.5.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "cypress": "12.17.4",
     "eslint": "10.15.0",
     "eslint-plugin-cypress": "7.2.0",
     "eslint-plugin-mocha": "12.0.2",
     "eslint-plugin-yml": "3.10.0",
     "globals": "17.14.0",
     "husky": "9.1.7",
-    "start-server-and-test": "3.0.13"
+    "start-server-and-test": "3.0.13",
+    "vite": "8.4.0",
+    "wait-on": "9.5.1"
   },
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "allowScripts": {
     "cypress": true
-  }
+  },
+  "keywords": [],
+  "type": "commonjs"
 }
